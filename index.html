@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Данил Усов — Чат-боты и автоответчики для Авито, ВК, Telegram и MAX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F2F4F7;
+      --white: #FFFFFF;
+      --ink: #070707;
+      --muted: #5C6370;
+      --border: #E5E8EE;
+      --ozon: #005BFF;
+      --ozon-hover: #004AD1;
+      --ozon-soft: #EBF2FF;
+      --avito-green: #02C35A;
+      --avito-green-hover: #00A84C;
+      --avito-green-soft: #E6FAEE;
+      --avito-blue: #00AAFF;
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+
+    /* Clean Marketplace Header */
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-in {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .profile { display: flex; align-items: center; gap: 12px; }
+    .ava {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--ozon);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .prof-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .verified {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--ozon-soft); color: var(--ozon);
+      font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    }
+    .prof-sub { font-size: 12.5px; color: var(--muted); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 20px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 14px; cursor: pointer; border: none;
+      font-family: inherit; transition: background 0.15s;
+    }
+    .btn-blue { background: var(--ozon); color: #fff; }
+    .btn-blue:hover { background: var(--ozon-hover); }
+    .btn-green { background: var(--avito-green); color: #fff; }
+    .btn-green:hover { background: var(--avito-green-hover); }
+    .btn-light { background: #F2F4F7; color: var(--ink); }
+    .btn-light:hover { background: #E5E8EE; }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      gap: 24px;
+    }
+
+    /* Hero Card (Avito/Ozon layout: clear pitch left, live preview right) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      background: #F2F4F7; color: #2B303A;
+    }
+    .pill.green { background: var(--avito-green-soft); color: #008A3E; }
+    .pill.blue { background: var(--ozon-soft); color: var(--ozon); }
+
+    .hero h1 { font-size: 30px; font-weight: 800; line-height: 1.18; margin-bottom: 12px; }
+    .hero-desc { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+
+    .benefits { display: grid; gap: 10px; margin-bottom: 24px; }
+    .ben { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; }
+    .ben-ico {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--avito-green-soft); color: #008A3E;
+      display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .cta-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Clean Light Messenger Preview (Zero Acid!) */
+    .chat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+    }
+    .ctab {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ctab.active { background: var(--white); color: var(--ozon); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .chat-msgs {
+      padding: 16px;
+      background: #F5F7FA;
+      display: grid;
+      gap: 10px;
+      min-height: 230px;
+      align-content: start;
+    }
+    .m {
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-width: 88%;
+    }
+    .m.client { background: var(--white); color: var(--ink); justify-self: start; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .m.bot { background: var(--ozon); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+    .m-time { display: block; font-size: 11px; opacity: 0.7; margin-top: 4px; }
+
+    .chat-actions {
+      padding: 12px 14px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qbtn {
+      background: var(--ozon-soft);
+      color: var(--ozon);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .qbtn:hover { background: #DCE8FF; }
+
+    /* Services Catalog (Ozon Product Cards style) */
+    .sec-title { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .sku {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: box-shadow 0.15s;
+    }
+    .sku:hover { box-shadow: 0 8px 24px rgba(7, 7, 7, 0.06); }
+    .sku-price { font-size: 24px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .sku-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .sku h3 { font-size: 16.5px; font-weight: 700; margin-top: 6px; }
+    .sku p { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+    .sku-meta { font-size: 12.5px; color: #008A3E; font-weight: 600; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .step-n {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--ozon-soft); color: var(--ozon);
+      font-weight: 800; font-size: 14px; display: grid; place-items: center;
+    }
+    .step h3 { font-size: 15px; font-weight: 700; margin-top: 4px; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Partner Card */
+    .partner {
+      background: var(--white);
+      border: 1.5px solid var(--ozon);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .cards-3, .steps { grid-template-columns: 1fr; }
+      .panel { padding: 20px; }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="profile">
+        <div class="ava">ДУ</div>
+        <div>
+          <div class="prof-name">
+            Данил Усов
+            <span class="verified">✓ Самозанятый · Чек</span>
+          </div>
+          <div class="prof-sub">Работаю удалённо по всей РФ · Отвечаю за 5–10 минут</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-sm btn-light" href="mailto:danil.usov2@yandex.ru">danil.usov2@yandex.ru</a>
+        <a class="btn btn-sm btn-green" href="https://t.me/ublusi" target="_blank">Написать в Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="panel">
+        <div class="badge-row">
+          <span class="pill green">● Свободен для заказов</span>
+          <span class="pill blue">Авито · ВК · Telegram · MAX</span>
+          <span class="pill">Срок 1–3 дня</span>
+        </div>
+
+        <h1>Автоответчики и чат-боты, чтобы не терять клиентов</h1>
+        <p class="hero-desc">
+          Настрою умного помощника в ваши чаты Авито, ВКонтакте, Telegram или MAX. Он отвечает клиенту за 10 секунд по вашему прайсу, узнаёт задачу, собирает контакты и сразу передаёт заявку вам.
+        </p>
+
+        <div class="benefits">
+          <div class="ben">
+            <span class="ben-ico">✓</span>
+            <span><b>Не упускаете заявки:</b> клиент не ждёт часами, пока вы освободитесь, и не уходит к конкуренту.</span>
+          </div>
+          <div class="ben">
+            <span class="ben-ico">✓</span>
+            <span><b>Без ежемесячных подписок на конструкторы:</b> платите 1 раз за настройку, код ваш.</span>
+          </div>
+          <div class="ben">
+            <span class="ben-ico">✓</span>
+            <span><b>Всё просто:</b> помогу запустить, покажу как менять цены и тексты за 2 минуты.</span>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <a class="btn btn-green" href="https://t.me/ublusi" target="_blank">Написать в Telegram (@ublusi)</a>
+          <a class="btn btn-blue" href="#services">Посмотреть цены</a>
+        </div>
+      </div>
+
+      <!-- Simple, Super-Readable Chat Preview -->
+      <div class="chat-card">
+        <div class="chat-head">
+          <b style="font-size:14.5px;">Пример, как бот общается с клиентом</b>
+          <span style="font-size:12px;color:var(--muted);">Попробуйте нажать ↓</span>
+        </div>
+        <div class="chat-tabs">
+          <button class="ctab active" onclick="setDemo('avito', this)">Авито</button>
+          <button class="ctab" onclick="setDemo('vk', this)">ВК / MAX</button>
+          <button class="ctab" onclick="setDemo('wb', this)">Telegram / WB</button>
+        </div>
+        <div class="chat-msgs" id="msgs"></div>
+        <div class="chat-actions" id="acts"></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="sec-title">Услуги и цены</h2>
+      <div class="cards-3">
+        <div class="sku">
+          <div>
+            <span class="pill blue">Хит для Авито</span>
+            <div class="sku-price" style="margin-top:10px;">от 3 000 ₽ <span>/ под ключ</span></div>
+            <h3>Автоответчик в чатах Авито</h3>
+            <p>Подключается через официальный API Авито (безопасно для аккаунта). Отвечает по вашему прайсу, уточняет детали и берёт телефон.</p>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <div class="sku-meta">Срок: 1–2 дня · Помощь с запуском</div>
+            <a class="btn btn-blue" href="https://t.me/ublusi" target="_blank">Заказать на Авито</a>
+          </div>
+        </div>
+
+        <div class="sku">
+          <div>
+            <span class="pill">Все мессенджеры</span>
+            <div class="sku-price" style="margin-top:10px;">от 2 000 ₽ <span>/ под ключ</span></div>
+            <h3>Чат-боты для ВК, Telegram и MAX</h3>
+            <p>Понятное меню: цены, услуги, запись клиентов, ответы ИИ на частые вопросы 24/7, уведомления вам в личку и автоматическая запись в Excel / Google Таблицы.</p>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <div class="sku-meta">Срок: 1–2 дня · Без абонентки</div>
+            <a class="btn btn-blue" href="https://t.me/ublusi" target="_blank">Заказать бота</a>
+          </div>
+        </div>
+
+        <div class="sku">
+          <div>
+            <span class="pill green">Автоматизация и ИИ</span>
+            <div class="sku-price" style="margin-top:10px;">от 1 500 ₽ <span>/ под ключ</span></div>
+            <h3>ИИ-помощники, WB/Ozon и доработка</h3>
+            <p>Боты для селлеров (поддержка, кэшбэк за отзывы с модерацией), ИИ-консультанты по вашей базе знаний, связки с таблицами и быстрая починка чужих ботов.</p>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <div class="sku-meta">Срок: от 1 дня · Любая площадка</div>
+            <a class="btn btn-blue" href="https://t.me/ublusi" target="_blank">Обсудить задачу</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Как происходит работа</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <h3>Коротко описываете задачу</h3>
+          <p>Пишете в Telegram, чем занимаетесь и какие вопросы чаще всего задают клиенты. Я называю точную цену и срок.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <h3>Собираю и тестируем вместе</h3>
+          <p>За 1–3 дня делаю бота, вы сами пробуете написать ему как клиент — если нужно, поправляем тексты и кнопки.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <h3>Запускаем в работу</h3>
+          <p>Помогаю включить бота на вашем аккаунте. Все заявки приходят вам в личку и сохраняются в таблицу.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="partner">
+      <div style="max-width:660px;">
+        <span class="pill blue" style="margin-bottom:8px;">Партнёрство 20%</span>
+        <h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">Ведёте клиентов на Авито, в ВК или на WB/Ozon?</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Если клиенту нужен автоответчик или бот — передавайте задачу мне. Я делаю всю техническую часть, вам отдаю 20% с каждого заказа (или ставьте свою наценку сверху).</p>
+      </div>
+      <a class="btn btn-green" href="https://t.me/ublusi" target="_blank">Написать по партнёрке</a>
+    </section>
+
+    <footer>
+      Данил Усов · Самозанятый · Telegram: <a href="https://t.me/ublusi" target="_blank" style="color:var(--ozon);font-weight:600;">@ublusi</a> · Email: <a href="mailto:danil.usov2@yandex.ru" style="color:var(--ink);font-weight:600;">danil.usov2@yandex.ru</a>
+    </footer>
+  </main>
+
+  <script>
+    const DEMOS = {
+      avito: {
+        msgs: [
+          { who: 'client', text: 'Здравствуйте! Сколько стоит химчистка 3-местного дивана? Сегодня сможете?', time: '14:02' },
+          { who: 'bot', text: 'Добрый день! Химчистка 3-местного дивана — от 2 800 ₽ (пятна и запахи входят в цену). Сегодня есть окно в 17:30. Подскажите район и номер телефона — мастер перезвонит за 5 минут.', time: '14:02 · ответ за 6 сек' }
+        ],
+        acts: [
+          { l: 'Написать: «Центр, +7 999...»', u: 'Центр, +7 999 000-00-00', b: 'Спасибо! Заявка передана мастеру, наберём вам в течение 5 минут.' },
+          { l: 'Спросить: «А кресло сколько?»', u: 'А кресло отдельно сколько?', b: 'Кресло отдельно — 900 ₽, а вместе с диваном сделаем за 600 ₽. Добавить в заказ?' }
+        ]
+      },
+      vk: {
+        msgs: [
+          { who: 'client', text: 'Привет, хочу записаться на стрижку в субботу', time: '16:10' },
+          { who: 'bot', text: 'Привет! Стрижка — 1 400 ₽, стрижка + борода — 2 100 ₽. В субботу свободно: 12:00, 15:30 и 18:00. Какое время удобно?', time: '16:10' }
+        ],
+        acts: [
+          { l: 'Выбрать 15:30', u: 'На 15:30, стрижка + борода', b: 'Готово! Записал вас на субботу в 15:30. Администратор получил заявку.' },
+          { l: 'Узнать адрес', u: 'Где вы находитесь?', b: 'Центр, ул. Ленина 25, вход со двора. Есть бесплатная парковка.' }
+        ]
+      },
+      wb: {
+        msgs: [
+          { who: 'client', text: 'Хочу получить кэшбэк за отзыв (Артикул 18492011)', time: '18:45' },
+          { who: 'bot', text: 'Отлично! Пришлите скриншот отзыва и номер для СБП — проверим и переведём 200 ₽.', time: '18:45' }
+        ],
+        acts: [
+          { l: 'Отправить скрин и номер', u: '[Фото отзыва] +7 999 123-45-67 Т-Банк', b: 'Заявка принята! Админу ушло уведомление с кнопками «Одобрить / Отклонить», данные сохранены в Excel.' }
+        ]
+      }
+    };
+
+    let cur = 'avito';
+    function draw(k) {
+      const m = document.getElementById('msgs');
+      const a = document.getElementById('acts');
+      const d = DEMOS[k];
+      m.innerHTML = d.msgs.map(x => `<div class="m ${x.who}">${x.text}<span class="m-time">${x.time}</span></div>`).join('');
+      a.innerHTML = d.acts.map((x, i) => `<button class="qbtn" onclick="reply(${i})">${x.l}</button>`).join('');
+    }
+    function setDemo(k, el) {
+      cur = k;
+      document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      draw(k);
+    }
+    function reply(i) {
+      const x = DEMOS[cur].acts[i];
+      const m = document.getElementById('msgs');
+      m.innerHTML += `<div class="m client">${x.u}<span class="m-time">только что</span></div>`;
+      m.innerHTML += `<div class="m bot">${x.b}<span class="m-time">только что</span></div>`;
+      m.scrollTop = m.scrollHeight;
+    }
+    draw('avito');
+  </script>
+</body>
+</html>
