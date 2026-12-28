@@ -20,7 +20,6 @@
       --avito-green: #02C35A;
       --avito-green-hover: #00A84C;
       --avito-green-soft: #E6FAEE;
-      --avito-blue: #00AAFF;
       --radius: 16px;
       --radius-sm: 12px;
     }
@@ -98,10 +97,10 @@
       gap: 24px;
     }
 
-    /* Hero Card (Avito/Ozon layout: clear pitch left, live preview right) */
+    /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.02fr 0.98fr;
       gap: 20px;
       align-items: start;
     }
@@ -130,10 +129,9 @@
       background: var(--avito-green-soft); color: #008A3E;
       display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0; margin-top: 2px;
     }
-
     .cta-group { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    /* Clean Light Messenger Preview (Zero Acid!) */
+    /* Interactive Live Auto-Responder Widget */
     .chat-card {
       background: var(--white);
       border-radius: var(--radius);
@@ -141,20 +139,34 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 8px 28px rgba(7, 7, 7, 0.05);
     }
     .chat-head {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
+    .reset-btn {
+      border: none;
+      background: #F2F4F7;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .reset-btn:hover { background: #E5E8EE; color: var(--ink); }
+
     .chat-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: #F8FAFC;
       border-bottom: 1px solid var(--border);
     }
@@ -172,46 +184,114 @@
     .ctab.active { background: var(--white); color: var(--ozon); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
     .chat-msgs {
-      padding: 16px;
+      padding: 14px 16px;
       background: #F5F7FA;
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      min-height: 230px;
-      align-content: start;
+      height: 270px;
+      overflow-y: auto;
     }
     .m {
-      padding: 10px 13px;
+      padding: 9px 13px;
       border-radius: 14px;
       font-size: 13.5px;
-      line-height: 1.45;
-      max-width: 88%;
+      line-height: 1.42;
+      max-width: 86%;
+      word-wrap: break-word;
     }
-    .m.client { background: var(--white); color: var(--ink); justify-self: start; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-    .m.bot { background: var(--ozon); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
-    .m-time { display: block; font-size: 11px; opacity: 0.7; margin-top: 4px; }
+    .m.client {
+      background: var(--ozon);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .m.bot {
+      background: var(--white);
+      color: var(--ink);
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .m.typing {
+      background: #E5E8EE;
+      color: var(--muted);
+      align-self: flex-start;
+      font-size: 12.5px;
+      font-style: italic;
+    }
+    .m-time { display: block; font-size: 10.5px; opacity: 0.72; margin-top: 4px; }
 
     .chat-actions {
-      padding: 12px 14px;
+      padding: 10px 14px 6px;
       background: var(--white);
       border-top: 1px solid var(--border);
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .qbtn {
       background: var(--ozon-soft);
       color: var(--ozon);
       border: none;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
     .qbtn:hover { background: #DCE8FF; }
 
-    /* Services Catalog (Ozon Product Cards style) */
+    .chat-input-row {
+      padding: 8px 14px 12px;
+      background: var(--white);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 13px;
+      border: 1px solid #D5DAE2;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--ozon); box-shadow: 0 0 0 3px rgba(0, 91, 255, 0.12); }
+    .send-btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ozon);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .send-btn:hover { background: var(--ozon-hover); }
+
+    /* Owner CRM / Lead Preview Strip */
+    .owner-strip {
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      padding: 11px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .owner-strip.hot {
+      background: var(--avito-green-soft);
+      color: #006B30;
+    }
+
+    /* Services Catalog */
     .sec-title { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
     .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .sku {
@@ -270,7 +350,7 @@
       padding-top: 8px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .hero, .cards-3, .steps { grid-template-columns: 1fr; }
       .panel { padding: 20px; }
       .hero h1 { font-size: 24px; }
@@ -332,19 +412,34 @@
         </div>
       </div>
 
-      <!-- Simple, Super-Readable Chat Preview -->
+      <!-- Real Interactive Auto-Responder Sandbox -->
       <div class="chat-card">
         <div class="chat-head">
-          <b style="font-size:14.5px;">Пример, как бот общается с клиентом</b>
-          <span style="font-size:12px;color:var(--muted);">Попробуйте нажать ↓</span>
+          <div>
+            <b style="font-size:14.5px;">Живой тест автоответчика</b>
+            <div style="font-size:12px;color:var(--muted);">Напишите любой вопрос сами или нажмите кнопку ниже</div>
+          </div>
+          <button class="reset-btn" onclick="resetDemo()">↺ Сбросить</button>
         </div>
+
         <div class="chat-tabs">
-          <button class="ctab active" onclick="setDemo('avito', this)">Авито</button>
-          <button class="ctab" onclick="setDemo('vk', this)">ВК / MAX</button>
-          <button class="ctab" onclick="setDemo('wb', this)">Telegram / WB</button>
+          <button class="ctab active" onclick="setDemo('avito', this)">Авито · Услуги</button>
+          <button class="ctab" onclick="setDemo('vk', this)">ВК / MAX · Запись</button>
+          <button class="ctab" onclick="setDemo('wb', this)">TG / WB · Кэшбэк</button>
         </div>
+
         <div class="chat-msgs" id="msgs"></div>
+
         <div class="chat-actions" id="acts"></div>
+
+        <div class="chat-input-row">
+          <input class="chat-input" id="user-in" placeholder="Спросите про цену, время, скидку или напишите телефон..." onkeydown="if(event.key==='Enter') sendUserInput()" />
+          <button class="send-btn" onclick="sendUserInput()">Отправить</button>
+        </div>
+
+        <div class="owner-strip" id="owner-strip">
+          <span>📋 <b>Что видит владелец:</b> ждём контакт клиента для передачи в ТГ/Excel...</span>
+        </div>
       </div>
     </section>
 
@@ -428,60 +523,177 @@
   </main>
 
   <script>
-    const DEMOS = {
+    const SCENARIOS = {
       avito: {
-        msgs: [
-          { who: 'client', text: 'Здравствуйте! Сколько стоит химчистка 3-местного дивана? Сегодня сможете?', time: '14:02' },
-          { who: 'bot', text: 'Добрый день! Химчистка 3-местного дивана — от 2 800 ₽ (пятна и запахи входят в цену). Сегодня есть окно в 17:30. Подскажите район и номер телефона — мастер перезвонит за 5 минут.', time: '14:02 · ответ за 6 сек' }
+        label: 'Авито (Химчистка мебели)',
+        init: [
+          { who: 'bot', text: 'Добрый день! Это автоответчик службы химчистки. Подскажите, что нужно почистить (диван, кресло, матрас)? Отвечаю сразу по ценам и свободным окнам.' }
         ],
-        acts: [
-          { l: 'Написать: «Центр, +7 999...»', u: 'Центр, +7 999 000-00-00', b: 'Спасибо! Заявка передана мастеру, наберём вам в течение 5 минут.' },
-          { l: 'Спросить: «А кресло сколько?»', u: 'А кресло отдельно сколько?', b: 'Кресло отдельно — 900 ₽, а вместе с диваном сделаем за 600 ₽. Добавить в заказ?' }
-        ]
+        quick: ['Сколько стоит диван?', 'Матрас почистите?', 'Сегодня приедете?', '+7 999 123-45-67, Центр'],
+        reply(txt) {
+          const t = txt.toLowerCase();
+          const phone = txt.match(/(\+7|8)[\s\-()]?\d{3}[\s\-()]?\d{3}[\s\-()]?\d{2}[\s\-()]?\d{2}/);
+          if (phone) {
+            setOwnerLead('Авито', 'Химчистка мебели', phone[0]);
+            return 'Отлично, записал ваш номер ' + phone[0] + '! Мастер уже получил уведомление в Telegram и перезвонит в течение 5 минут.';
+          }
+          if (/^(привет|здравств|добрый|хай|ку)/.test(t) && t.length < 22) {
+            return 'Привет! 👋 Подскажите, что нужно почистить — диван, кресло, матрас или ковёр? Сразу назову точную цену.';
+          }
+          if (t.includes('матрас')) {
+            return 'Химчистка матраса с двух сторон:\n• Односпальный — 1 500 ₽\n• Двуспальный — 2 400 ₽.\nВыведение пятен и запахов уже включено. На какой день удобно?';
+          }
+          if (t.includes('кресл')) {
+            return 'Химчистка кресла — 900 ₽ (если вместе с диваном — сделаем за 600 ₽). Выезд мастера бесплатный. Записать вас?';
+          }
+          if (t.includes('ковёр') || t.includes('ковер')) {
+            return 'Чистка ковра — от 350 ₽/м² прямо на дому, сохнет за 3–4 часа. Подскажите примерный размер и ваш телефон?';
+          }
+          if (t.includes('цен') || t.includes('скольк') || t.includes('диван') || t.includes('прайс')) {
+            return 'Прайс (химия и выведение пятен уже включены):\n• 2-местный диван — 2 200 ₽\n• 3-местный диван — 2 800 ₽\n• Угловой диван — 3 500 ₽\n• Кресло — 900 ₽.\nОставьте номер телефона — мастер подтвердит цену и время.';
+          }
+          if (/понед|вторн|сред|четв|пятн|суббот|воскр|выходн|недел|сегодн|завтр|когда|врем|приед/.test(t)) {
+            return 'На этот день есть свободные окна: 11:00, 15:00 и 17:30. Напишите ваш номер телефона и район — сразу закрепим время!';
+          }
+          if (t.includes('скидк') || t.includes('акц') || t.includes('дешев')) {
+            return 'При заказе диван + кресло даём скидку 300 ₽ на кресло (600 ₽ вместо 900 ₽). Выезд по городу бесплатный. Бронируем?';
+          }
+          if (t.includes('да') || t.includes('ок') || t.includes('давай') || t.includes('запиш') || t.includes('брон')) {
+            return 'Супер! Напишите ваш номер телефона (например: +7 999 123-45-67) и район — мастер сразу получит заявку и наберёт.';
+          }
+          return 'Понял вас! Могу подсказать по ценам (диван, кресло, матрас), свободным окнам или сразу передать заявку мастеру — просто напишите ваш номер (+7...).';
+        }
       },
       vk: {
-        msgs: [
-          { who: 'client', text: 'Привет, хочу записаться на стрижку в субботу', time: '16:10' },
-          { who: 'bot', text: 'Привет! Стрижка — 1 400 ₽, стрижка + борода — 2 100 ₽. В субботу свободно: 12:00, 15:30 и 18:00. Какое время удобно?', time: '16:10' }
+        label: 'ВК / MAX (Барбершоп)',
+        init: [
+          { who: 'bot', text: 'Привет! 👋 Я бот-помощник барбершопа. Подскажу цены, свободные окна или сразу запишу к мастеру.' }
         ],
-        acts: [
-          { l: 'Выбрать 15:30', u: 'На 15:30, стрижка + борода', b: 'Готово! Записал вас на субботу в 15:30. Администратор получил заявку.' },
-          { l: 'Узнать адрес', u: 'Где вы находитесь?', b: 'Центр, ул. Ленина 25, вход со двора. Есть бесплатная парковка.' }
-        ]
+        quick: ['Сколько стоит стрижка?', 'Свободно в субботу?', 'Где находитесь?', 'На 15:30, +7 999 555-44-33'],
+        reply(txt) {
+          const t = txt.toLowerCase();
+          const phone = txt.match(/(\+7|8)[\s\-()]?\d{3}[\s\-()]?\d{3}[\s\-()]?\d{2}[\s\-()]?\d{2}/);
+          if (phone) {
+            setOwnerLead('ВК / MAX', 'Запись в барбершоп', phone[0]);
+            return 'Готово! Записал вас, номер ' + phone[0] + ' передал администратору. За 2 часа до визита придёт напоминание.';
+          }
+          if (/^(привет|здравств|добрый|хай)/.test(t) && t.length < 22) {
+            return 'Привет! Подсказать цены на стрижку/бороду или сразу подобрать свободное окно?';
+          }
+          if (t.includes('цен') || t.includes('скольк') || t.includes('стриж') || t.includes('бород') || t.includes('прайс')) {
+            return 'Наши цены:\n• Мужская стрижка — 1 400 ₽\n• Стрижка + борода — 2 100 ₽\n• Оформление бороды — 900 ₽.\nНа какой день вас записать?';
+          }
+          if (/понед|вторн|сред|четв|пятн|суббот|воскр|выходн|недел|сегодн|завтр|послезавтр|свобод|окн|12|15|18/.test(t)) {
+            return 'В этот день есть свободные окна: 11:00, 14:30 и 18:00. Напишите удобное время и номер телефона — сразу закреплю бронь за вами.';
+          }
+          if (t.includes('адрес') || t.includes('где') || t.includes('наход')) {
+            return 'Мы находимся по адресу: Центр, ул. Ленина 25, вход со двора (есть бесплатная парковка). Записать вас?';
+          }
+          if (t.includes('да') || t.includes('ок') || t.includes('давай') || t.includes('запиш')) {
+            return 'Отлично! Оставьте ваш номер телефона (например: +7 999 555-44-33) и желаемое время — админ сразу подтвердит запись.';
+          }
+          return 'Принял! Напишите удобное время и ваш телефон (+7...) — я сразу передам запись администратору и внесу в таблицу.';
+        }
       },
       wb: {
-        msgs: [
-          { who: 'client', text: 'Хочу получить кэшбэк за отзыв (Артикул 18492011)', time: '18:45' },
-          { who: 'bot', text: 'Отлично! Пришлите скриншот отзыва и номер для СБП — проверим и переведём 200 ₽.', time: '18:45' }
+        label: 'Telegram / WB (Кэшбэк за отзыв)',
+        init: [
+          { who: 'bot', text: 'Здравствуйте! 🎁 Спасибо за покупку на WB/Ozon. Чтобы получить кэшбэк 200 ₽ за отзыв, напишите артикул товара или задайте вопрос.' }
         ],
-        acts: [
-          { l: 'Отправить скрин и номер', u: '[Фото отзыва] +7 999 123-45-67 Т-Банк', b: 'Заявка принята! Админу ушло уведомление с кнопками «Одобрить / Отклонить», данные сохранены в Excel.' }
-        ]
+        quick: ['Артикул 18492011', 'Как получить кэшбэк?', '+7 999 777-88-99 Т-Банк'],
+        reply(txt) {
+          const t = txt.toLowerCase();
+          const phone = txt.match(/(\+7|8)[\s\-()]?\d{3}[\s\-()]?\d{3}[\s\-()]?\d{2}[\s\-()]?\d{2}/);
+          if (phone) {
+            setOwnerLead('WB / Telegram', 'Заявка на кэшбэк (СБП)', phone[0]);
+            return '✅ Заявка на кэшбэк принята! Админу ушло сообщение с кнопками [Одобрить / Отклонить], а данные уже записаны в Excel. Перевод придёт в течение 24ч.';
+          }
+          if (/\d{5,}/.test(t) || t.includes('артикул')) {
+            return 'Артикул найден в базе! Теперь пришлите скриншот опубликованного отзыва и номер телефона для перевода по СБП (например: +7 999 777-88-99 Т-Банк).';
+          }
+          if (t.includes('как') || t.includes('услов') || t.includes('кэшбэк') || t.includes('скольк')) {
+            return 'Всё просто (3 шага):\n1. Пишете артикул товара.\n2. Кидаете скриншот отзыва с фото.\n3. Указываете номер СБП — после проверки админом переводим 200 ₽.';
+          }
+          return 'Напишите артикул товара (от 5 цифр) или сразу номер СБП (+7...) — покажу, как заявка улетает владельцу на модерацию.';
+        }
       }
     };
 
     let cur = 'avito';
-    function draw(k) {
-      const m = document.getElementById('msgs');
-      const a = document.getElementById('acts');
-      const d = DEMOS[k];
-      m.innerHTML = d.msgs.map(x => `<div class="m ${x.who}">${x.text}<span class="m-time">${x.time}</span></div>`).join('');
-      a.innerHTML = d.acts.map((x, i) => `<button class="qbtn" onclick="reply(${i})">${x.l}</button>`).join('');
+
+    function nowTime() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 5);
     }
-    function setDemo(k, el) {
-      cur = k;
+
+    function setOwnerLead(channel, task, phone) {
+      const strip = document.getElementById('owner-strip');
+      strip.className = 'owner-strip hot';
+      strip.innerHTML = `<span>🔔 <b>Заявка улетела владельцу в ТГ + Excel:</b> ${channel} · ${task} · <b>${phone}</b></span>`;
+    }
+
+    function resetOwnerStrip() {
+      const strip = document.getElementById('owner-strip');
+      strip.className = 'owner-strip';
+      strip.innerHTML = '<span>📋 <b>Что видит владелец:</b> оставьте в чате любой номер телефона (+7...) — увидите, как заявка падает в ТГ и Excel</span>';
+    }
+
+    function addMsg(who, text, extraTime) {
+      const box = document.getElementById('msgs');
+      const div = document.createElement('div');
+      div.className = 'm ' + who;
+      div.innerHTML = text.replace(/\n/g, '<br/>') + `<span class="m-time">${extraTime || nowTime()}</span>`;
+      box.appendChild(div);
+      requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+    }
+
+    function triggerUserText(txt) {
+      const clean = txt.trim();
+      if (!clean) return;
+      addMsg('client', clean);
+
+      const box = document.getElementById('msgs');
+      const typing = document.createElement('div');
+      typing.className = 'm typing';
+      typing.textContent = 'Бот печатает...';
+      box.appendChild(typing);
+      box.scrollTop = box.scrollHeight;
+
+      setTimeout(() => {
+        typing.remove();
+        const ans = SCENARIOS[cur].reply(clean);
+        addMsg('bot', ans, nowTime() + ' · ответ за 4 сек');
+      }, 650);
+    }
+
+    function sendUserInput() {
+      const inp = document.getElementById('user-in');
+      const val = inp.value;
+      inp.value = '';
+      triggerUserText(val);
+    }
+
+    function renderScenario(key) {
+      const box = document.getElementById('msgs');
+      const acts = document.getElementById('acts');
+      box.innerHTML = '';
+      SCENARIOS[key].init.forEach(m => addMsg(m.who, m.text));
+      acts.innerHTML = SCENARIOS[key].quick.map(q => `<button class="qbtn" onclick="triggerUserText('${q.replace(/'/g, "\\'")}')">${q}</button>`).join('');
+      resetOwnerStrip();
+    }
+
+    function setDemo(key, el) {
+      cur = key;
       document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
-      draw(k);
+      renderScenario(key);
     }
-    function reply(i) {
-      const x = DEMOS[cur].acts[i];
-      const m = document.getElementById('msgs');
-      m.innerHTML += `<div class="m client">${x.u}<span class="m-time">только что</span></div>`;
-      m.innerHTML += `<div class="m bot">${x.b}<span class="m-time">только что</span></div>`;
-      m.scrollTop = m.scrollHeight;
+
+    function resetDemo() {
+      renderScenario(cur);
     }
-    draw('avito');
+
+    renderScenario('avito');
   </script>
 </body>
 </html>
